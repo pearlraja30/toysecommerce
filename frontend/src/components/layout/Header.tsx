@@ -18,23 +18,19 @@ export const Header = () => {
         >
             <Container maxWidth="lg">
                 <Toolbar disableGutters>
-                    <Typography
-                        variant="h6"
-                        component={RouterLink}
-                        to="/"
-                        sx={{
-                            textDecoration: 'none',
-                            color: 'primary.main',
-                            fontWeight: 700,
-                            letterSpacing: '.2rem',
-                            flexGrow: 1,
-                            fontFamily: 'monospace',
-                        }}
-                    >
-                        TOYSWORLD
-                    </Typography>
 
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 3 }}>
+                        <Button
+                        component={RouterLink}
+                        to="/featured-products"
+                        sx={{
+                            color: 'text.primary',
+                            fontWeight: 500,
+                            '&:hover': { color: 'primary.main' }
+                        }}
+                    >
+                        Feature Products
+                        </Button>
                         <Button
                             component={RouterLink}
                             to="/products"
@@ -44,7 +40,7 @@ export const Header = () => {
                                 '&:hover': { color: 'primary.main' }
                             }}
                         >
-                            Products
+                            Categories
                         </Button>
                         <Button
                             component={RouterLink}
@@ -55,7 +51,7 @@ export const Header = () => {
                                 '&:hover': { color: 'primary.main' }
                             }}
                         >
-                            Quiz
+                            Collections
                         </Button>
                         <Button
                             component={RouterLink}
@@ -66,7 +62,7 @@ export const Header = () => {
                                 '&:hover': { color: 'primary.main' }
                             }}
                         >
-                            Blog
+                            More
                         </Button>
 
                         <Box sx={{ display: 'flex', gap: 2 }}>
@@ -105,7 +101,7 @@ export const Header = () => {
                                         fontWeight: 500,
                                     }}
                                 >
-                                    Login
+                                    Sign In
                                 </Button>
                             )}
                         </Box>

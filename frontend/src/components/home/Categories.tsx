@@ -46,35 +46,73 @@ const AgeCategories: React.FC = () => {
         "& .swiper": { overflow: "visible" },
       }}
     >
+      {/* Section Title */}
+      <Typography
+        variant="h2"
+        sx={{
+          fontSize: { xs: "1.75rem", md: "2.25rem" },
+          fontWeight: 400,
+          mb: 4,
+          textAlign: "left",
+          color: "#1f2937",
+        }}
+      >
+        Shop by AGE
+      </Typography>
+      
       <Swiper
         modules={[Navigation]}
         navigation
         spaceBetween={20}
-        slidesPerView={2}
+        slidesPerView={1.2}
         loop={false}
         speed={500}
         grabCursor
+        breakpoints={{
+          640: {
+            slidesPerView: 2,
+          },
+          768: {
+            slidesPerView: 2.5,
+          },
+          1024: {
+            slidesPerView: 3,
+          },
+          1280: {
+            slidesPerView: 4,
+          },
+        }}
         style={{ paddingBottom: 16 }}
       >
         {ageCategories.map((age, idx) => (
           <SwiperSlide key={idx}>
             <Card
               sx={{
-                height: "100%",
+                height: { xs: "500px", sm: "550px", md: "600px" }, // Fixed height for the entire card
                 display: "flex",
                 flexDirection: "column",
                 borderRadius: 3,
                 overflow: "hidden",
                 boxShadow: "0 4px 10px rgba(0,0,0,0.08)",
                 backgroundColor: "#fff",
+                transition: "transform 0.3s ease, box-shadow 0.3s ease",
+                "&:hover": {
+                  transform: "translateY(-5px)",
+                  boxShadow: "0 8px 15px rgba(0,0,0,0.12)",
+                },
+                position: "relative", // Make card a positioning context
               }}
             >
-              {/* Responsive Image */}
+              {/* Image Container with absolute positioning */}
               <Box
                 sx={{
                   width: "100%",
-                  aspectRatio: "16 / 9", // keeps proper ratio
+                  height: { xs: "350px", sm: "400px", md: "450px" }, // Fixed height for image
                   overflow: "hidden",
+                  position: "absolute", // Absolute positioning
+                  top: 0,
+                  left: 0,
+                  zIndex: 1, // Ensure image is above background
                 }}
               >
                 <CardMedia
@@ -84,13 +122,29 @@ const AgeCategories: React.FC = () => {
                   sx={{
                     width: "100%",
                     height: "100%",
-                    objectFit: "cover", // fills the box fully without stretching
+                    objectFit: "cover",
+                    transition: "transform 0.5s ease",
+                    "&:hover": {
+                      transform: "scale(1.05)",
+                    },
                   }}
                 />
               </Box>
-
-              {/* Title & Description */}
-              <CardContent sx={{ textAlign: "left" }}>
+              
+              {/* Title & Description with absolute positioning at the bottom */}
+              <CardContent 
+                sx={{ 
+                  textAlign: "left", 
+                  p: 2,
+                  position: "absolute",
+                  bottom: 0,
+                  left: 0,
+                  width: "100%",
+                  backgroundColor: "rgba(255, 255, 255, 0.9)", // Semi-transparent background
+                  zIndex: 2, // Ensure content is above image
+                  backdropFilter: "blur(5px)", // Optional: adds a blur effect to the background
+                }}
+              >
                 <Typography
                   variant="h6"
                   sx={{ fontWeight: 700, mb: 1, color: "#1f2937" }}
